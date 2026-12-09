@@ -54,3 +54,33 @@ A rota `/aulas-online/` apresenta as aulas online e o contato administrativo. A 
 ## Verificação no navegador
 
 Com `npm run dev` em execução e Playwright/Chromium disponíveis no ambiente, execute `node tests/browser.mjs`. Para instalações externas, configure `PLAYWRIGHT_MODULE` com o caminho do módulo Playwright e `CHROMIUM_PATH` com o executável. O teste valida as dez rotas em celular e desktop, menu, pesquisa, filtros e as mensagens dos seis cursos e pagamentos sem enviar mensagens. Execute também `node src/security-check.mjs` após o build.
+
+
+## O que foi testado
+
+Este projeto já contém verificações automatizadas em `src/check.mjs` e um teste de navegação no navegador em `tests/browser.mjs`.
+
+- `npm run check`: verifica conteúdo e configuração do site.
+- O teste de navegador percorre as dez páginas em tamanhos de tela de celular e desktop e verifica elementos e interações, como menu, busca, filtros e links de contato.
+- Para executar o teste de navegador, é necessário iniciar `npm run dev` e ter Playwright e Chromium instalados no ambiente. Veja o comentário no início de `tests/browser.mjs`.
+
+Os testes descrevem comportamentos que o projeto tenta preservar; não significam que todo erro possível foi verificado.
+
+## Exemplo pequeno de lógica em JavaScript
+
+A função de busca do site Vila Parque remove acentos e transforma o texto em minúsculas antes de comparar. Assim, a busca por “planta” também pode encontrar um rótulo com maiúsculas ou acentos.
+
+Exemplo para estudar:
+
+```js
+function normalizar(texto) {
+  return texto
+    .normalize('NFD')
+    .replace(/[\\u0300-\\u036f]/g, '')
+    .toLocaleLowerCase('pt-BR');
+}
+
+console.log(normalizar('Árvore') === normalizar('arvore')); // true
+```
+
+Tente explicar o papel de cada etapa antes de usar esse exemplo em uma entrevista.
