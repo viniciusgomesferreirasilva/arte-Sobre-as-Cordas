@@ -1,8 +1,8 @@
 # Arte Sobre as Cordas
 
-Site institucional de avaliação, em português brasileiro, com dez páginas estáticas, conteúdo renderizado no HTML e pequenas interações em JavaScript. Node.js 20 ou superior; nenhuma dependência de aplicação para instalar.
+An institutional website in Brazilian Portuguese with ten static pages, HTML-rendered content, and small JavaScript interactions. Requires Node.js 20 or later; no application dependencies need to be installed.
 
-## Executar
+## Run
 
 ```bash
 npm run build
@@ -10,77 +10,52 @@ npm run check
 npm run dev
 ```
 
-Abra `http://localhost:4173`. O servidor serve cada URL diretamente, inclusive após atualizar a página. Para publicar, use a pasta `dist` como raiz pública; o host precisa servir `index.html` dentro de cada diretório. As rotas são `/`, `/a-escola`, `/cursos`, `/suporte-ao-aluno`, `/rota-musical`, `/eventos`, `/galeria`, `/aulas-online`, `/pagamentos` e `/contato`.
+Open `http://localhost:4173`. The server serves each route directly, including after a page refresh. To deploy, use `dist` as the public root and configure the host to serve each directory's `index.html`. Routes include `/`, `/a-escola`, `/cursos`, `/suporte-ao-aluno`, `/rota-musical`, `/eventos`, `/galeria`, `/aulas-online`, `/pagamentos`, and `/contato`.
 
-Os links internos usam a barra final dos diretórios gerados. A navegação é nativa do navegador, sem espera imposta por JavaScript.
+Internal links use trailing slashes for generated directories. Navigation uses normal browser links and does not wait for JavaScript.
 
-## Editar
+## Edit the project
 
-- `src/content.mjs`: escola, endereço, redes, cursos, professores, opções de suporte pós-aula, galeria e eventos. Todos os dados pendentes usam `null`, coleção vazia ou confirmação explícita.
-- `src/components.mjs`: cabeçalho, menu, rodapé, cards, endereço, galeria e modal.
-- `src/pages.mjs`: composição e textos de cada página.
-- `public/styles.css`: cores, fontes, grades, responsividade e movimento.
-- `public/app.js`: menus, foco, modal, abas e contatos contextuais.
-- `public/assets`: imagens WebP extraídas dos materiais fornecidos e fontes locais.
+- `src/content.mjs`: school details, address, social links, courses, teachers, student support options, gallery, and events.
+- `src/components.mjs`: header, menu, footer, cards, address, gallery, and modal.
+- `src/pages.mjs`: page composition and copy.
+- `public/styles.css`: colors, fonts, layout, responsive styling, and motion.
+- `public/app.js`: menus, focus behavior, modal, tabs, and contextual contact links.
+- `public/assets`: WebP images from supplied materials and local fonts.
 
-Títulos usam Sora 600; textos e interface usam Manrope. Violão tem um único destaque com Popular e Clássico separados. As imagens dos cursos possuem dimensões intrínsecas e variantes responsivas de 640px, preservando os arquivos originais. As imagens das abas de suporte são antecipadas quando a seção se aproxima da tela; o texto permanece visível durante as animações.
+After changes, run `npm run build`. The build also generates `dist/site-config.js` with the contact values used by interactions.
 
-Após qualquer alteração, rode `npm run build`. O build gera também `dist/site-config.js` com os contatos usados pelas interações; não contém o telefone antigo.
+## Gallery and events
 
-### Contatos
+Gallery items become links only when both an image and an exact, verified post URL are available. Events should be added only after their details are confirmed; draft concepts are not an announced schedule.
 
-O WhatsApp administrativo confirmado é +55 11 98297-3432. Os contatos oficiais estão em `school.contacts`: WhatsApp, YouTube e Instagram. Os botões de cursos e pagamentos personalizam a mensagem pelo nome do curso selecionado.
+## SEO and publishing
 
-Cada item de `studentSupport` tem instrumento, descrição, professor, WhatsApp, mensagem inicial e `contactConfirmed`. O WhatsApp do professor só é aberto quando o número está preenchido e o contato foi confirmado. Não há vínculo automático com o contato da escola.
+Each page has a title, description, Open Graph metadata, and text-sharing metadata. The site does not infer an official domain, coordinates, or structured data. Add canonical links and a sitemap only after the official domain is confirmed.
 
-### Galeria
+## Automated checks
 
-As dez fotos são registros reais extraídos da página de eventos do PDF. Cada item possui `id`, `image`, `alt`, `caption`, `category`, `postUrl` e `postType`. Apenas itens com imagem **e URL exata verificada de publicação** tornam-se links. Sem URL, continuam figuras estáticas. Não substitua o post pelo perfil geral. Várias imagens de um carrossel podem compartilhar a URL quando a correspondência estiver comprovada.
+The project includes automated checks in `src/check.mjs` and browser coverage in `tests/browser.mjs`.
 
-### Eventos
+- `npm run check` checks site content and configuration.
+- With `npm run dev` running and Playwright/Chromium available, run `node tests/browser.mjs`. The browser test checks ten routes at mobile and desktop sizes, the menu, search, filters, and contact links without sending messages.
+- Run `node src/security-check.mjs` after the build.
 
-Para um evento confirmado, adicione em `events`: `id`, `title`, `description`, `date` (ISO), `time`, `location`, `image`, `url` e `confirmationStatus: 'confirmed'`. Antes de acrescentar eventos completos, adaptar a apresentação da data para pt-BR e incluir a imagem se fornecida. Os conceitos editoriais não constituem uma programação anunciada.
+These checks cover specific expected behavior; they do not prove that every possible issue has been tested.
 
-### SEO e publicação
+## Example JavaScript logic
 
-Cada página tem título, descrição, Open Graph e metadados textuais de compartilhamento. Favicon provisório musical. Não há canonical, domínio oficial, coordenadas, telefone ou dados estruturados inferidos. Quando o domínio oficial for confirmado, adicionar canonical, URLs absolutas de compartilhamento e sitemap com esse domínio. Imagem de compartilhamento não foi solicitada nem gerada.
-
-Consulte [pendências](docs/pendencias.md), [materiais](docs/materiais.md), [referências internacionais](docs/referencias-internacionais.md), [verificação](docs/verificacao.md) e [investigação de desempenho](docs/desempenho-v2.md).
-
-O menu de três pontos e o movimento lateral da página inicial estão descritos em [ajustes de menu e movimento](docs/ajustes-menu-movimento.md).
-
-A rota `/aulas-online/` apresenta as aulas online e o contato administrativo. A paleta atual combina superfícies marrons, vinho e texto claro.
-
-## Verificação no navegador
-
-Com `npm run dev` em execução e Playwright/Chromium disponíveis no ambiente, execute `node tests/browser.mjs`. Para instalações externas, configure `PLAYWRIGHT_MODULE` com o caminho do módulo Playwright e `CHROMIUM_PATH` com o executável. O teste valida as dez rotas em celular e desktop, menu, pesquisa, filtros e as mensagens dos seis cursos e pagamentos sem enviar mensagens. Execute também `node src/security-check.mjs` após o build.
-
-
-## O que foi testado
-
-Este projeto já contém verificações automatizadas em `src/check.mjs` e um teste de navegação no navegador em `tests/browser.mjs`.
-
-- `npm run check`: verifica conteúdo e configuração do site.
-- O teste de navegador percorre as dez páginas em tamanhos de tela de celular e desktop e verifica elementos e interações, como menu, busca, filtros e links de contato.
-- Para executar o teste de navegador, é necessário iniciar `npm run dev` e ter Playwright e Chromium instalados no ambiente. Veja o comentário no início de `tests/browser.mjs`.
-
-Os testes descrevem comportamentos que o projeto tenta preservar; não significam que todo erro possível foi verificado.
-
-## Exemplo pequeno de lógica em JavaScript
-
-A função de busca do site Vila Parque remove acentos e transforma o texto em minúsculas antes de comparar. Assim, a busca por “planta” também pode encontrar um rótulo com maiúsculas ou acentos.
-
-Exemplo para estudar:
+The search logic in `Vila-Parque` removes diacritics and lowercases text before comparing it, so searches can match labels with different capitalization or accents.
 
 ```js
-function normalizar(texto) {
-  return texto
+function normalizeText(text) {
+  return text
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLocaleLowerCase('pt-BR');
 }
 
-console.log(normalizar('Árvore') === normalizar('arvore')); // true
+console.log(normalizeText('Árvore') === normalizeText('arvore')); // true
 ```
 
-Tente explicar o papel de cada etapa antes de usar esse exemplo em uma entrevista.
+Use this example to practice explaining what each step does before discussing it in an interview.
