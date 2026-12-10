@@ -1,0 +1,33 @@
+name: Site quality checks
+
+on:
+  push:
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - ".github/workflows/site-quality.yml"
+  pull_request:
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - ".github/workflows/site-quality.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build static pages
+        run: npm run build
+      - name: Check content and local assets
+        run: npm run check
+      - name: Check security headers and URL validation
+        run: node src/security-check.mjs
