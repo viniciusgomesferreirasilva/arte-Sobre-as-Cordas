@@ -19,3 +19,5 @@ jobs:
           node-version: 20
       - run: npm run check
       - run: npm run build
+      - name: Check security headers and URL validation
+        run: node src/security-check.mjs
